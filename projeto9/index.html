@@ -1,0 +1,126 @@
+import sqlite3
+
+# --- 1. CONEXÃO E CRIAÇÃO DO BANCO (O "CÉREBRO") ---
+def inicializar_banco():
+    conexao = sqlite3.connect('oficina.db') # Cria o arquivo do banco
+    cursor = conexao.cursor()
+    
+    # Criando as tabelas conforme o seu MER
+    cursor.executescript('''
+        CREATE TABLE IF NOT EXISTS Clientes (
+            id_cliente INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            cpf TEXT UNIQUE NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS Veiculos (
+            id_veiculo INTEGER PRIMARY KEY AUTOINCREMENT,
+            placa TEXT UNIQUE NOT NULL,
+            id_cliente INTEGER,
+            FOREIGN KEY(id_cliente) REFERENCES Clientes(id_cliente)
+        );
+
+        CREATE TABLE IF NOT EXISTS Mecanicos (
+            id_mecanico INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            especialidade TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS Ordens_Servico (
+            id_os INTEGER PRIMARY KEY AUTOINCREMENT,
+            data_emissao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            id_veiculo INTEGER,
+            id_mecanico INTEGER,
+            valor REAL,
+            FOREIGN KEY(id_veiculo) REFERENCES Veiculos(id_veiculo),
+            FOREIGN KEY(id_mecanico) REFERENCES Mecanicos(id_mecanico)
+        );
+    ''')
+    conexao.commit()
+    return conexao
+
+# --- 2. FUNÇÕES DE CADASTRO ---
+
+def cadastrar_cliente():
+    nome = input("Nome do Cliente: ")
+    cpf = input("CPF do Cliente: ")
+    try:
+        conn = sqlite3.connect('oficina.db')
+        conn.execute("INSERT INTO Clientes (nome, cpf) VALUES (?, ?)", (nome, cpf))
+        conn.commit()
+        print("\n✅ Cliente salvo com sucesso!")
+    except Exception as e:
+        print("\n❌ Erro ao salvar (CPF duplicado ou erro de conexão).")
+    finally:
+        conn.close()
+
+def cadastrar_veiculo():
+    placa = input("Placa do Veículo: ")
+    print("\nLista de Clientes (ID):")
+    listar_clientes()
+    id_dono = input("Digite o ID do dono: ")
+    
+    try:
+        conn = sqlite3.connect('oficina.db')
+        conn.execute("INSERT INTO Veiculos (placa, id_cliente) VALUES (?, ?)", (placa, id_dono))
+        conn.commit()
+        print("\n✅ Veículo cadastrado!")
+    except:
+        print("\n❌ Erro: Verifique se o ID do cliente existe.")
+    finally:
+        conn.close()
+
+def listar_clientes():
+    conn = sqlite3.connect('oficina.db')
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Clientes")
+    for linha in cursor.fetchall():
+        print(f"ID: {linha[0]} | Nome: {linha[1]} | CPF: {linha[2]}")
+    conn.close()
+
+def mostrar_relatorio():
+    conn = sqlite3.connect('oficina.db')
+    cursor = conn.cursor()
+    # SQL avançado para juntar as tabelas (JOIN)
+    query = '''
+        SELECT OS.id_os, C.nome, V.placa, OS.valor 
+        FROM Ordens_Servico OS
+        JOIN Veiculos V ON OS.id_veiculo = V.id_veiculo
+        JOIN Clientes C ON V.id_cliente = C.id_cliente
+    '''
+    cursor.execute(query)
+    print("\n--- RELATÓRIO DE ORDENS DE SERVIÇO ---")
+    for os in cursor.fetchall():
+        print(f"OS: {os[0]} | Cliente: {os[1]} | Carro: {os[2]} | Valor: R${os[3]}")
+    conn.close()
+
+# --- 3. MENU INTERATIVO ---
+
+def menu():
+    inicializar_banco()
+    while True:
+        print("\n--- SISTEMA DE GERENCIAMENTO DE OFICINA ---")
+        print("1. Cadastrar Cliente")
+        print("2. Cadastrar Veículo")
+        print("3. Listar Clientes")
+        print("4. Ver Ordens de Serviço (Relatório)")
+        print("0. Sair")
+        
+        opcao = input("\nEscolha uma opção: ")
+        
+        if opcao == "1":
+            cadastrar_cliente()
+        elif opcao == "2":
+            cadastrar_veiculo()
+        elif opcao == "3":
+            listar_clientes()
+        elif opcao == "4":
+            mostrar_relatorio()
+        elif opcao == "0":
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida.")
+
+if __name__ == "__main__":
+    menu()

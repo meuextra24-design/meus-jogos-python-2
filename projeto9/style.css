@@ -1,0 +1,277 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de Cores da Padaria */
+    --cor-principal: #8B4513; /* Marrom Rústico (Café/Pão Escuro) */
+    --cor-secundaria: #DEB887; /* Bege Dourado (Pão Claro) */
+    --cor-acento: #A0522D; /* Marrom Médio */
+    --cor-fundo: #F5F5DC; /* Bege Claro (Quase Branco) */
+    --cor-texto: #333333; /* Cinza Escuro */
+}
+
+/* FONTES */
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cor-acento);
+    margin-bottom: 0.5em;
+}
+
+/* LAYOUT GERAL */
+.secao-conteudo {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.fundo-claro {
+    background-color: #FFFFFF;
+}
+
+/* ------------------ CABEÇALHO ------------------ */
+header {
+    background-color: var(--cor-principal);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    color: white;
+    font-size: 1.8em;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: var(--cor-acento);
+}
+
+/* ------------------ BOTÃO PRINCIPAL ------------------ */
+.btn-principal {
+    display: inline-block;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-principal);
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-principal:hover {
+    background-color: white;
+    transform: scale(1.05);
+}
+
+/* ------------------ HERO SECTION (LANDING PAGE) ------------------ */
+#hero {
+    /* Usar uma imagem grande e impactante como fundo */
+    background: url('placeholder_fundo_padaria.jpg') no-repeat center center/cover;
+    height: 80vh; /* Ocupa 80% da altura da tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.hero-texto {
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo semi-transparente para o texto */
+    padding: 30px 40px;
+    border-radius: 10px;
+}
+
+#hero h2 {
+    font-size: 3.5em;
+    color: white;
+    margin-bottom: 0.1em;
+}
+
+#hero p {
+    font-size: 1.5em;
+    font-weight: 300;
+}
+
+/* ------------------ DESTAQUE PRINCIPAL ------------------ */
+#destaque {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    text-align: left;
+}
+
+.destaque-imagem img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.destaque-texto h3 {
+    font-size: 2em;
+    color: var(--cor-principal);
+}
+
+/* ------------------ PRODUTOS (GRADE) ------------------ */
+.grade-produtos {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.produto-item {
+    flex: 1;
+    max-width: 300px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: white;
+    transition: box-shadow 0.3s;
+}
+
+.produto-item:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.produto-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* ------------------ SOBRE NÓS ------------------ */
+#sobre {
+    text-align: center;
+}
+
+#sobre p {
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+.img-circular {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--cor-secundaria);
+    margin-top: 20px;
+}
+
+/* ------------------ FORMULÁRIO DE CONTATO ------------------ */
+.form-contato {
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: left;
+    padding: 20px;
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 10px;
+}
+
+.form-contato label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: var(--cor-principal);
+}
+
+.form-contato input,
+.form-contato textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-contato button {
+    width: 100%;
+    margin-top: 20px;
+    font-size: 1.1em;
+}
+
+/* ------------------ RODAPÉ ------------------ */
+footer {
+    background-color: var(--cor-acento);
+    color: white;
+    padding: 30px 5%;
+    text-align: center;
+    border-top: 5px solid var(--cor-principal);
+}
+
+.rodape-conteudo p {
+    margin: 5px 0;
+}
+
+.redes-sociais a img {
+    width: 30px;
+    height: 30px;
+    margin: 0 10px;
+    filter: invert(1); /* Deixa os ícones brancos */
+    transition: transform 0.3s;
+}
+
+.redes-sociais a img:hover {
+    transform: scale(1.2);
+}
+
+/* ------------------ RESPONSIVIDADE BÁSICA ------------------ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+    nav ul {
+        padding-top: 10px;
+    }
+    nav ul li a {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+    
+    #hero h2 {
+        font-size: 2.5em;
+    }
+
+    #destaque {
+        flex-direction: column;
+    }
+
+    .grade-produtos {
+        flex-direction: column;
+        align-items: center;
+    }
+}
